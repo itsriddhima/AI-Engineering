@@ -1,8 +1,29 @@
 
+import json
+from pathlib import Path
+
+
 class ExpenseTracker:
 
     def __init__(self):
-        self.expenses = []
+        self.file_path = Path(__file__).with_name("expenses.json")
+        self.expenses = self.load_expenses()
+
+    def load_expenses(self):
+        try:
+            with open(self.file_path, "r", encoding="utf-8") as file:
+                return json.load(file)
+
+        except FileNotFoundError:
+            return []
+
+        except json.JSONDecodeError:
+            print("Warning: Expense file is corrupted. Starting fresh.")
+            return []
+
+    def save_expenses(self):
+        with open(self.file_path, "w", encoding="utf-8") as file:
+            json.dump(self.expenses, file, indent=4)
 
     def add_expense(self, name, amount, category):
         expense = {
@@ -12,7 +33,9 @@ class ExpenseTracker:
         }
 
         self.expenses.append(expense)
-        print("Expense added successfully!")
+        self.save_expenses()
+
+        print("Expense added and saved successfully!")
 
     def view_expenses(self):
         if not self.expenses:
@@ -29,11 +52,7 @@ class ExpenseTracker:
             )
 
     def total_spending(self):
-        total = 0
-
-        for expense in self.expenses:
-            total += expense["amount"]
-
+        total = sum(expense["amount"] for expense in self.expenses)
         print("Total spending: Rs.", total)
 
     def category_summary(self):
@@ -54,51 +73,57 @@ class ExpenseTracker:
             print(category, ": Rs.", amount)
 
 
-tracker = ExpenseTracker()
+def main():
 
-while True:
+    tracker = ExpenseTracker()
 
-    print("\n===== EXPENSE TRACKER =====")
-    print("1. Add Expense")
-    print("2. View Expenses")
-    print("3. Total Spending")
-    print("4. Category Summary")
-    print("5. Exit")
+    while True:
 
-    choice = input("Enter your choice: ")
+        print("\n===== EXPENSE TRACKER =====")
+        print("1. Add Expense")
+        print("2. View Expenses")
+        print("3. Total Spending")
+        print("4. Category Summary")
+        print("5. Exit")
 
-    try:
+        choice = input("Enter your choice: ")
 
-        if choice == "1":
-            name = input("Expense name: ")
-            amount = float(input("Amount: "))
-            category = input("Category: ")
+        try:
 
-            if amount <= 0:
-                print("Amount must be positive.")
-                continue
+            if choice == "1":
+                name = input("Expense name: ").strip()
+                amount = float(input("Amount: "))
+                category = input("Category: ").strip()
 
-            if not name.strip() or not category.strip():
-                print("Name and category cannot be empty.")
-                continue
+                if amount <= 0:
+                    print("Amount must be positive.")
+                    continue
 
-            tracker.add_expense(name, amount, category)
+                if not name or not category:
+                    print("Name and category cannot be empty.")
+                    continue
 
-        elif choice == "2":
-            tracker.view_expenses()
+                tracker.add_expense(name, amount, category)
 
-        elif choice == "3":
-            tracker.total_spending()
+            elif choice == "2":
+                tracker.view_expenses()
 
-        elif choice == "4":
-            tracker.category_summary()
+            elif choice == "3":
+                tracker.total_spending()
 
-        elif choice == "5":
-            print("Thank you for using Expense Tracker!")
-            break
+            elif choice == "4":
+                tracker.category_summary()
 
-        else:
-            print("Invalid choice. Try again.")
+            elif choice == "5":
+                print("Thank you for using Expense Tracker!")
+                break
 
-    except ValueError:
-        print("Please enter a valid number!")
+            else:
+                print("Invalid choice. Try again.")
+
+        except ValueError:
+            print("Please enter a valid number!")
+
+
+if __name__ == "__main__":
+    main()
