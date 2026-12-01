@@ -1,0 +1,14 @@
+﻿# Python generated files
+__pycache__/
+*.py[cod]
+
+# Virtual environments
+.venv/
+venv/
+
+# Personal StudyTrack data
+Python-Learning/study_sessions.json
+Python-Learning/study_export*.csv
+
+# Temporary debugging file
+Python-Learning/test_menu.py
