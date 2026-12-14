@@ -18,3 +18,15 @@ first_fruit = fruits[0]
 second_fruit = fruits[1]
 last_index =len(fruits) - 1
 last_fruit = fruits[last_index]
+
+#code 5
+fruits = ('banana', 'orange', 'mango', 'lemon')
+first_fruit = fruits[-4]
+second_fruit = fruits[-3]
+last_fruit = fruits[-1]
+
+#code 6 
+# Syntax
+tpl = ('item1', 'item2', 'item3','item4')
+first_item = tpl[-4]
+second_item = tpl[-3]
