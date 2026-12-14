@@ -1,7 +1,20 @@
+#code 1
 empty_tuple = ()
 # or using the tuple constructor
 empty_tuple = tuple()
 
-
+#code 2
 tpl = ('item1', 'item2', 'item3')
 len(tpl)
+
+#code 3
+tpl = ('item1', 'item2', 'item3')
+first_item = tpl[0]
+second_item = tpl[1]
+
+#code 4
+fruits = ('banana', 'orange', 'mango', 'lemon')
+first_fruit = fruits[0]
+second_fruit = fruits[1]
+last_index =len(fruits) - 1
+last_fruit = fruits[last_index]
