@@ -53,3 +53,16 @@ orange_to_the_rest = fruits[-3:]
 tpl = ('item1', 'item2', 'item3','item4')
 all_items = tpl[-4:]         # all items
 middle_two_items = tpl[-3:-1]  # does not include item at index 3 (-1)
+
+# code11 
+fruits = ('banana', 'orange', 'mango', 'lemon')
+fruits = list(fruits)
+fruits[0] = 'apple'
+print(fruits)     # ['apple', 'orange', 'mango', 'lemon']
+fruits = tuple(fruits)
+print(fruits)     # ('apple', 'orange', 'mango', 'lemon')
+
+# code 12 
+
+tpl = ('item1', 'item2', 'item3','item4')
+lst = list(tpl)
