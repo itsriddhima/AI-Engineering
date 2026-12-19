@@ -1,3 +1,4 @@
+#code 1
 a = 0
 if a > 0:
     if a % 2 == 0:
@@ -9,6 +10,7 @@ elif a == 0:
 else:
     print('A is a negative number')
 
+#code2
 a = 0
 if a > 0:
     print('A is a positive number')
