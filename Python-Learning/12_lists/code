@@ -13,3 +13,12 @@ while count < 5:
     count = count + 1
     if count == 3:
         break
+
+#code3 
+language = 'Python'
+for letter in language:
+    print(letter)
+
+
+for i in range(len(language)):
+    print(language[i])
